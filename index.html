@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Game Showcase</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --ink: #1f2430;
+    --muted: #5a6070;
+    --line: #e2ddd2;
+    --accent: #2f6fdf;
+    --accent-dark: #1f55b5;
+    --tag: #fff2cc;
+    --tag-ink: #6b4e00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px 16px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    letter-spacing: -0.02em;
+  }
+  .intro { margin: 0; max-width: 60ch; color: var(--muted); font-size: 1.1rem; }
+  .tips {
+    margin: 20px 0 0;
+    padding: 14px 18px;
+    max-width: 60ch;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .tips strong { display: block; margin-bottom: 4px; }
+  .tips ul { margin: 0; padding-left: 20px; }
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px 64px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #222;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    padding: 16px 18px 18px;
+  }
+  .card h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+  .creator {
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--tag);
+    color: var(--tag-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .desc { margin: 0; }
+  .controls {
+    margin: 0;
+    padding: 10px 12px;
+    background: #f7f7f9;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .controls b { color: var(--ink); }
+  .play {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .play:hover { background: var(--accent-dark); }
+  .play:focus-visible { outline: 3px solid #f5b400; outline-offset: 3px; }
+  .status { color: var(--muted); }
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Student Game Showcase</h1>
+  <p class="intro">These games were designed and built in Python by students in our programming class. Pick one and press Play.</p>
+  <div class="tips">
+    <strong>Before you play</strong>
+    <ul>
+      <li>Each game opens in a new tab and can take a few seconds to load.</li>
+      <li>Click once inside the game to start it. This also turns on the sound.</li>
+      <li>Games need a keyboard, so they work best on a computer.</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <p class="status" id="status">Loading games…</p>
+  <noscript><p>This page needs JavaScript turned on to list the games.</p></noscript>
+  <ul class="grid" id="games" aria-label="Games"></ul>
+</main>
+
+<footer>
+  <p>Every game is the student's own work. Art and sounds are credited inside each game.</p>
+</footer>
+
+<script>
+(async function () {
+  const list = document.getElementById("games");
+  const status = document.getElementById("status");
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  try {
+    const response = await fetch("games.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const games = await response.json();
+
+    for (const game of games) {
+      const item = el("li", "card");
+
+      const img = el("img", "thumb");
+      img.src = "thumbs/" + encodeURIComponent(game.slug) + ".png";
+      img.alt = "Screenshot of " + game.title;
+      img.loading = "lazy";
+      img.width = 640;
+      img.height = 360;
+      item.appendChild(img);
+
+      const body = el("div", "body");
+      body.appendChild(el("h2", "", game.title));
+      body.appendChild(el("span", "creator", "Creator: " + game.creator));
+      body.appendChild(el("p", "desc", game.description));
+
+      const controls = el("p", "controls");
+      controls.appendChild(el("b", "", "Controls: "));
+      controls.appendChild(document.createTextNode(game.controls));
+      body.appendChild(controls);
+
+      const play = el("a", "play", "Play");
+      play.href = "games/" + encodeURIComponent(game.slug) + "/index.html";
+      play.target = "_blank";
+      play.rel = "noopener";
+      play.setAttribute("aria-label", "Play " + game.title + " (opens in a new tab)");
+      body.appendChild(play);
+
+      item.appendChild(body);
+      list.appendChild(item);
+    }
+    status.remove();
+  } catch (err) {
+    status.textContent = "Sorry, the list of games didn't load. Try refreshing the page.";
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>

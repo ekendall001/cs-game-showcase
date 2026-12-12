@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "abyss",
+    "title": "Abyss",
+    "creator": "Liam",
+    "description": "A platformer where you jump and dash in eight directions to get through each screen. Reach the edge of a screen to move on to the next one.",
+    "controls": "Arrow keys: move and aim. C: jump. X: dash. Esc: menu. On the title screen, press 1 for a new game or 2 to continue."
+  },
+  {
+    "slug": "apple-carrot-catcher",
+    "title": "Apple and Carrot Catcher",
+    "creator": "Clara",
+    "description": "Catch as many falling apples and carrots as you can. Grab the pink hearts to win back lives, and don't let 10 get past you.",
+    "controls": "Backspace: start or play again. Left and right arrows: move."
+  },
+  {
+    "slug": "baseball-catcher",
+    "title": "Baseball Catcher Arcade",
+    "creator": "Diego",
+    "description": "Catch falling baseballs and power-ups while dodging bombs and water balloons. You have 5 lives.",
+    "controls": "Space: start. Left and right arrows: move the glove."
+  },
+  {
+    "slug": "breakout",
+    "title": "Breakout!!",
+    "creator": "Trent",
+    "description": "Break the colored bricks with a ball and make it past level 10 as fast as you can. Some bricks give you clone balls, fast balls, or bomb balls.",
+    "controls": "Space: start and launch the ball. Left and right arrows or A and D: move the paddle."
+  },
+  {
+    "slug": "catch-the-snowballs",
+    "title": "Catch the Snowballs!",
+    "creator": "Cohen",
+    "description": "Catch as many snowballs as you can without losing all your lives. The game gets harder the longer you last.",
+    "controls": "Space: start. Left and right arrows: move."
+  },
+  {
+    "slug": "cosmic-catcher",
+    "title": "Cosmic Catcher",
+    "creator": "Benjamin",
+    "description": "Fly a spaceship and catch the stars falling through space. Watch out for asteroids.",
+    "controls": "Space: start. Left and right arrows or A and D: move."
+  },
+  {
+    "slug": "dodge-the-following",
+    "title": "Dodge The Following",
+    "creator": "Aarav",
+    "description": "Survive as long as you can by dodging the falling spikes. You have 3 lives, and your best time is saved.",
+    "controls": "Space: start and jump. Left and right arrows or A and D: move. R: restart after game over."
+  },
+  {
+    "slug": "farming",
+    "title": "Farming",
+    "creator": "Sully",
+    "description": "Run your own farm. Till the dirt, plant seeds, wait for the wheat to grow, then harvest it and sell it.",
+    "controls": "Space: start. W A S D: move. F: till dirt. P: plant seeds. H: harvest. Tab: sell crops. U: un-till. R: reset the board. C: show controls."
+  },
+  {
+    "slug": "jar-of-fireflies",
+    "title": "Jar of Fireflies",
+    "creator": "Anya",
+    "description": "Light up the jar by catching as many fireflies as you can before time runs out. Catch 500 to reach the next level.",
+    "controls": "Space: start. Arrow keys: move the jar."
+  },
+  {
+    "slug": "brick-dodge",
+    "title": "Jonathan's Brick Dodge",
+    "creator": "Jonathan",
+    "description": "Dodge the falling bricks for as long as you can. Play alone, or race a friend on the same keyboard to see who lasts longer.",
+    "controls": "1: one player. 2: two players. Player 1 (blue): left and right arrows. Player 2 (red): A and D."
+  },
+  {
+    "slug": "lava-rain",
+    "title": "Lava Rain",
+    "creator": "Seunghyuk",
+    "description": "Dodge the falling lava and grab healing items to stay alive. The lava gets faster and stronger as your score goes up.",
+    "controls": "Space: start or play again. Left and right arrows: move."
+  },
+  {
+    "slug": "martian-mayhem",
+    "title": "Martian Mayhem",
+    "creator": "Carter",
+    "description": "Survive wave after wave of attackers in this bullet-dodging shooter. See how many waves you can beat.",
+    "controls": "Space: start. W A S D: move. Mouse: aim. Click or Space: shoot. Q and E: switch weapons. M: mute. Esc: pause."
+  },
+  {
+    "slug": "maze-escape",
+    "title": "Maze Escape",
+    "creator": "Brayden",
+    "description": "Escape the maze's long halls as fast as you can. Don't get caught by the enemies, or you'll have to start over.",
+    "controls": "Space: start. Arrow keys: move. R: restart the level. T: back to the title screen."
+  },
+  {
+    "slug": "pieology",
+    "title": "Pieology: The Study of Pizza",
+    "creator": "Collin",
+    "description": "Play as a pizza and collect toppings for points while avoiding the rotten ones. Spend your points in the store on new pizzas with different stats.",
+    "controls": "Mouse: menus and store. Arrow keys: move. Left Shift: sprint."
+  },
+  {
+    "slug": "planet-saver",
+    "title": "Planet Saver",
+    "creator": "Eugene",
+    "description": "You're a small planet trying to escape a black hole. Dodge everything it pulls in until time runs out.",
+    "controls": "Space: start. Left and right arrows or A and D: move. Esc: pause."
+  },
+  {
+    "slug": "star-catcher",
+    "title": "Star Catcher",
+    "creator": "Lenno",
+    "description": "Move left and right to catch the falling stars. They speed up as you go, and you have three lives.",
+    "controls": "Space: start or play again. Left and right arrows: move."
+  },
+  {
+    "slug": "target-practice",
+    "title": "Target Practice",
+    "creator": "Mason",
+    "description": "Aim at the target bouncing around the screen and hit the center for the most points. Grab ammo crates and extra time before the clock runs out.",
+    "controls": "Any key: start. Arrow keys: aim. Space: shoot. P: pause. M: mute music."
+  },
+  {
+    "slug": "blob-dude",
+    "title": "The Blob Dude Game",
+    "creator": "Thayne",
+    "description": "Help the blob survive on a moving platform. Dodge the falling spikes and collect coins, hearts, and shields.",
+    "controls": "Space: start. Left and right arrows: move. Up arrow: jump. M: shoot."
+  }
+]
